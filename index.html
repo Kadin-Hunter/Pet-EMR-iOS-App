@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Pawtrail is an in-development, privacy-first pet health-records experience for iPhone. This site is a portfolio overview only."
+    />
+    <title>Pawtrail — Pet health records, thoughtfully organized</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f6f7ff;
+        --muted: #bec4e5;
+        --surface: rgba(17, 20, 55, 0.74);
+        --line: rgba(192, 209, 255, 0.18);
+        --violet: #a575ff;
+        --cyan: #44e5f4;
+        --deep: #070819;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        min-width: 320px;
+        margin: 0;
+        background:
+          radial-gradient(circle at 18% 15%, rgba(132, 73, 255, 0.28), transparent 30rem),
+          radial-gradient(circle at 85% 33%, rgba(32, 220, 244, 0.19), transparent 34rem),
+          var(--deep);
+        color: var(--ink);
+        font-family: ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif;
+      }
+
+      a { color: inherit; }
+      .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px 0;
+      }
+      .wordmark { font-size: 1.08rem; font-weight: 800; letter-spacing: -0.03em; text-decoration: none; }
+      .wordmark i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        margin-right: 8px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--violet), var(--cyan));
+        box-shadow: 0 0 22px var(--cyan);
+      }
+      .nav a:not(.wordmark) { color: var(--muted); font-size: 0.92rem; text-decoration: none; }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: clamp(42px, 7vw, 96px);
+        align-items: center;
+        min-height: 640px;
+        padding: 56px 0 96px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        color: #dce0ff;
+        background: rgba(30, 34, 83, 0.54);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .eyebrow b { color: var(--cyan); }
+      h1 {
+        max-width: 750px;
+        margin: 22px 0;
+        font-size: clamp(3.25rem, 7vw, 6.65rem);
+        line-height: 0.95;
+        letter-spacing: -0.075em;
+      }
+      h1 span {
+        background: linear-gradient(115deg, #d8beff 12%, var(--violet) 45%, var(--cyan) 95%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .lede { max-width: 620px; color: var(--muted); font-size: clamp(1.08rem, 2vw, 1.28rem); line-height: 1.6; }
+      .notice {
+        max-width: 600px;
+        margin-top: 28px;
+        padding: 15px 17px;
+        border: 1px solid rgba(68, 229, 244, 0.27);
+        border-radius: 16px;
+        background: rgba(25, 35, 78, 0.52);
+        color: #d7eafa;
+        font-size: 0.94rem;
+        line-height: 1.5;
+      }
+      .notice strong { color: var(--cyan); }
+
+      .mockup {
+        position: relative;
+        aspect-ratio: 0.73;
+        width: min(100%, 378px);
+        justify-self: center;
+        overflow: hidden;
+        padding: 18px;
+        border: 1px solid rgba(229, 237, 255, 0.34);
+        border-radius: 50px;
+        background: linear-gradient(145deg, rgba(184, 160, 255, 0.3), rgba(31, 224, 245, 0.2) 55%, rgba(31, 19, 78, 0.82));
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5), inset 0 1px rgba(255,255,255,0.45);
+      }
+      .mockup::before {
+        content: "";
+        position: absolute;
+        inset: 7px;
+        border-radius: 43px;
+        background: linear-gradient(160deg, #12173f, #0b0d28 74%);
+      }
+      .phone-content { position: relative; z-index: 1; padding: 30px 16px; }
+      .phone-top { color: #cbd1f6; font-size: 0.78rem; font-weight: 700; }
+      .phone-title { margin-top: 9px; font-size: 1.85rem; font-weight: 800; letter-spacing: -0.055em; }
+      .orb {
+        width: 114px;
+        height: 114px;
+        margin: 25px auto 21px;
+        border-radius: 38% 62% 55% 45% / 44% 44% 56% 56%;
+        background: linear-gradient(145deg, #b279ff, #4ce7f5);
+        box-shadow: 0 0 45px rgba(76, 231, 245, 0.32), inset 5px 5px 18px rgba(255,255,255,0.36);
+      }
+      .orb::after { content: "✦"; display: grid; height: 100%; place-items: center; color: white; font-size: 3rem; }
+      .screen-card {
+        margin-top: 11px;
+        padding: 15px;
+        border: 1px solid rgba(208, 219, 255, 0.15);
+        border-radius: 19px;
+        background: rgba(242, 247, 255, 0.07);
+      }
+      .screen-card div:first-child { color: #eef1ff; font-size: 0.9rem; font-weight: 750; }
+      .screen-card div:last-child { margin-top: 6px; color: #aeb8dd; font-size: 0.75rem; }
+
+      section { padding: 80px 0; }
+      .section-label { color: var(--cyan); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+      h2 { max-width: 690px; margin: 14px 0 20px; font-size: clamp(2.1rem, 4.4vw, 4rem); line-height: 1; letter-spacing: -0.06em; }
+      .section-copy { max-width: 680px; color: var(--muted); font-size: 1.06rem; line-height: 1.65; }
+      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 38px; }
+      .card {
+        min-height: 205px;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--surface);
+      }
+      .card-icon { color: var(--cyan); font-size: 1.65rem; }
+      .card h3 { margin: 28px 0 9px; font-size: 1.1rem; letter-spacing: -0.03em; }
+      .card p { margin: 0; color: var(--muted); font-size: 0.93rem; line-height: 1.55; }
+      .privacy {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+        margin-top: 28px;
+        padding: clamp(28px, 5vw, 52px);
+        border: 1px solid rgba(165, 117, 255, 0.3);
+        border-radius: 32px;
+        background: linear-gradient(135deg, rgba(114, 65, 207, 0.25), rgba(25, 217, 240, 0.1));
+      }
+      .privacy h3 { margin: 0 0 10px; font-size: 1.3rem; letter-spacing: -0.04em; }
+      .privacy p, .privacy li { color: #d3d8f2; line-height: 1.6; }
+      .privacy ul { margin: 0; padding-left: 20px; }
+      footer { padding: 40px 0 55px; color: #929abe; font-size: 0.85rem; text-align: center; }
+
+      @media (max-width: 760px) {
+        .hero, .privacy { grid-template-columns: 1fr; }
+        .hero { padding-top: 36px; }
+        .mockup { grid-row: 1; }
+        .grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="wordmark" href="#top"><i></i>Pawtrail</a>
+        <a href="#privacy">Portfolio preview</a>
+      </nav>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <div>
+            <div class="eyebrow"><b>✦</b> iPhone-first pet care</div>
+            <h1 id="hero-title">Every pet record.<br /><span>One calm place.</span></h1>
+            <p class="lede">Pawtrail is an in-development pet health-records experience for organizing visits, vaccines, documents, daily care, and veterinary handoffs across a household.</p>
+            <p class="notice"><strong>Portfolio-only site.</strong> No app binary, account, pet record, scan, archive, sample record, or download is published here.</p>
+          </div>
+          <div class="mockup" aria-label="Abstract Pawtrail interface illustration">
+            <div class="phone-content">
+              <div class="phone-top">Pawtrail</div>
+              <div class="phone-title">Care, in context.</div>
+              <div class="orb" aria-hidden="true"></div>
+              <div class="screen-card"><div>Pet health timeline</div><div>Visits, care, and follow-ups together</div></div>
+              <div class="screen-card"><div>Ready for the next step</div><div>Records stay organized around each pet</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="features-title">
+          <div class="section-label">Purpose-built for real life</div>
+          <h2 id="features-title">The details that make pet care easier to carry forward.</h2>
+          <p class="section-copy">Pawtrail is designed around the moments pet owners actually need to remember—at the clinic, before boarding, while managing ongoing care, or when a caregiver needs the right context quickly.</p>
+          <div class="grid">
+            <article class="card"><div class="card-icon">✦</div><h3>Visit-centered history</h3><p>Keep exams, vaccines, labs, medications, follow-ups, and supporting documents connected to the visit that gave them meaning.</p></article>
+            <article class="card"><div class="card-icon">◌</div><h3>Care that keeps pace</h3><p>Bring recurring routines, reminders, trackers, and daily care into a focused view of what needs attention next.</p></article>
+            <article class="card"><div class="card-icon">⌁</div><h3>Thoughtful handoffs</h3><p>Prepare scoped, caregiver-ready record packets for veterinarians, groomers, sitters, and boarding—without a public share link.</p></article>
+            <article class="card"><div class="card-icon">□</div><h3>Documents with context</h3><p>Scan and organize health documents alongside the visits, conditions, and medications they support.</p></article>
+            <article class="card"><div class="card-icon">↗</div><h3>Built for multi-pet homes</h3><p>Give every pet an independent history while making it easier to apply relevant care across a household when appropriate.</p></article>
+            <article class="card"><div class="card-icon">⌕</div><h3>Find the important detail</h3><p>Search across the information that matters, so a past record is easier to locate when a decision cannot wait.</p></article>
+          </div>
+        </section>
+
+        <section id="privacy" aria-labelledby="privacy-title">
+          <div class="section-label">Designed with restraint</div>
+          <h2 id="privacy-title">A portfolio that respects the same boundary as the product.</h2>
+          <div class="privacy">
+            <div>
+              <h3>Privacy-first by design</h3>
+              <p>Pawtrail is conceived as a local-first experience: records belong with the pet owner, and optional sync is intended to use the owner’s own private iCloud space.</p>
+            </div>
+            <ul>
+              <li>No pet, owner, or medical data is collected or displayed on this site.</li>
+              <li>No uploads, interactive forms, analytics, or tracking scripts are included.</li>
+              <li>No application package, source archive, or product download is offered.</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+
+      <footer>© 2026 Pawtrail · Portfolio preview · No downloads</footer>
+    </div>
+  </body>
+</html>
